@@ -37,8 +37,9 @@
                 const questions = exam.questions || [];
                 questions.forEach(q => {
                     const li = document.createElement('li');
-                    li.textContent = q.enonce;
-                    ul.appendChild(li);
+                    const p = document.createElement('p');
+                    p.textContent = `Question: ${q.enonce} (Durée: ${q.duree} sec, Points: ${q.points})`;
+                    li.appendChild(p);
 
                     const propositions = q.propositions || [];
                     const propList = document.createElement('ul');
@@ -47,7 +48,8 @@
                         propItem.textContent = `${p.text} ${p.isCorrect ? '(Correct)' : ''}`;
                         propList.appendChild(propItem);
                     });
-                    examDiv.appendChild(propList);
+                    li.appendChild(propList);
+                    ul.appendChild(li);
                 });
 
                 examDiv.appendChild(ul);
