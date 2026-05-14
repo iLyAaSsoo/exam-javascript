@@ -4,14 +4,27 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Exam</title>
+    <script src="./index.js" defer></script>
 </head>
 <body>
     <h1>Cree un nouvel examen</h1>
-    <form action="">
+    <form id="exam-form" style="display: grid; gap: 10px;">
+        <label>
+            Nom
         <input type="text" name="exam_name">
+        </label>
+        <label>
+            Duree
         <input type="number" name="exam_duration">
+        </label>
+        <label>
+            Description
         <textarea type="text" name="exam_description"></textarea>
-        <input type="text" name="exam_owner">
+        </label>
+        <label>
+            Proprietaire
+            <input type="text" name="exam_owner">
+        </label>
         <button type="submit">Ajouter l'examen</button>
     </form>
 </body>

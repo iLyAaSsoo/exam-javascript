@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des examens</title>
+</head>
+
+<body>
+    <h1>Examens enregistrés</h1>
+    <input type="text" id="proprietaire" placeholder="Nom du propriétaire">
+    <button id="afficher">Afficher</button>
+    <div id="resultat"></div>
+    <script>
+        document.getElementById('afficher').addEventListener('click', () => {
+            // Lire le nom du propriétaire
+            const ownerName = document.getElementById('proprietaire').value.trim();
+            // Récupérer les examens depuis le localStorage
+            const exams = JSON.parse(localStorage.getItem(ownerName)) || [];
+            // Vider l'affichage précédent
+            document.getElementById('resultat').innerHTML = '';
+            // Cas où aucun examen n'est trouvé
+            if (exams.length === 0) {
+                document.getElementById('resultat').innerHTML = '<p>Aucun examen trouvé pour ce propriétaire.</p>';
+                return;
+            }
+            // Afficher chaque examen et ses questions
+            exams.forEach((exam, i) => {
+                const examDiv = document.createElement('div');
+                const title = document.createElement('h2');
+                title.textContent = `Examen ${i + 1}: ${exam.nom} (Durée: ${exam.duree} min)`;
+                examDiv.appendChild(title);
+
+                // Afficher les questions de l'examen
+                const ul = document.createElement('ul');
+
+                const questions = exam.questions || [];
+                questions.forEach(q => {
+                    const li = document.createElement('li');
+                    li.textContent = q.enonce;
+                    ul.appendChild(li);
+
+                    const propositions = q.propositions || [];
+                    const propList = document.createElement('ul');
+                    propositions.forEach(p => {
+                        const propItem = document.createElement('li');
+                        propItem.textContent = `${p.text} ${p.isCorrect ? '(Correct)' : ''}`;
+                        propList.appendChild(propItem);
+                    });
+                    examDiv.appendChild(propList);
+                });
+
+                examDiv.appendChild(ul);
+                document.getElementById('resultat').appendChild(examDiv);
+            });
+        });
+    </script>
+</body>
+
+</html>
